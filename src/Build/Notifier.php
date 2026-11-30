@@ -46,6 +46,7 @@ class Notifier
             throw NotifierException::connectionFailed('Failed to initialize cURL');
         }
 
+        // Union, not spread: spreading renumbers the integer CURLOPT_* keys.
         curl_setopt_array($ch, [
             CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_2_0,
             CURLOPT_POST => true,
@@ -56,20 +57,16 @@ class Notifier
             CURLOPT_HTTPHEADER => [
                 'apns-push-type: alert',
             ],
-            ...$this->getCertificateOptions(),
-        ]);
+        ] + $this->getCertificateOptions());
 
         $response = curl_exec($ch);
         $httpStatusCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
 
         if (!is_string($response)) {
             $error = curl_error($ch);
-            curl_close($ch);
 
             throw NotifierException::connectionFailed($error);
         }
-
-        curl_close($ch);
 
         if ($httpStatusCode !== 200) {
             /** @var array{reason?: string} $body */

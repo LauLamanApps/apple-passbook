@@ -1,5 +1,12 @@
 # CHANGELOG
 
+### 2.0.3
+- Fix `Notifier` failing with `curl_setopt_array(): Argument #2 ($options) must contain only valid cURL options` when a `.p12` certificate or password is set
+- Drop `curl_close()` calls, deprecated since PHP 8.5 and a no-op since 8.0
+
+### 2.0.2
+- **Do not use:** tagged from an outdated branch, it lacks the changes of 2.0.0 and 2.0.1 (including the G4/G5 certificates); 2.0.3 contains its `Notifier` fix on top of 2.0.1
+
 ### 2.0.1
 - Fix: the AppleWWDRCAG4/G5 intermediates announced in 2.0.0 were missing from the release (excluded by the `certificates/*` gitignore rule); the gitignore now whitelists all `AppleWWDRCAG*` files
 
