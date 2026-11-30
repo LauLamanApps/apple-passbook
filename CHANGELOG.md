@@ -1,5 +1,9 @@
 # CHANGELOG
 
+### 2.0.2
+- Fix `Notifier` failing with `curl_setopt_array(): Argument #2 ($options) must contain only valid cURL options` when a `.p12` certificate or password is set
+- Drop `curl_close()` calls, deprecated since PHP 8.5 and a no-op since 8.0
+
 ### 2.0.0
 - **Breaking:** Require PHP 8.1+
 - **Breaking:** Convert style classes to native PHP enums (`BarcodeFormat`, `DataDetector`, `DateStyle`, `NumberStyle`, `TextAlignment`, `TransitType`, `EventTypeEnum`)
